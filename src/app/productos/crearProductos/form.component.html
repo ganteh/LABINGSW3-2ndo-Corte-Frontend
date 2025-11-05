@@ -1,0 +1,127 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card shadow-lg">
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="crear()">
+            <div class="mb-1">
+              <label for="nombre" class="form-label">
+                <i class="fas fa-cut"></i> Nombre del Servicio
+              </label>
+              <input type="text" class="form-control" id="nombre" formControlName="nombre" placeholder="Ej: Corte clásico">
+              <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="text-danger">
+                El nombre es requerido
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="descripcion" class="form-label">
+                <i class="fas fa-align-left"></i> Descripción
+              </label>
+              <textarea class="form-control" id="descripcion" formControlName="descripcion" rows="3" placeholder="Describe el servicio en detalle..."></textarea>
+              <div *ngIf="form.get('descripcion')?.invalid && form.get('descripcion')?.touched" class="text-danger">
+                La descripción es requerida
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="precio" class="form-label">
+                  <i class="fas fa-dollar-sign"></i> Precio
+                </label>
+                <input type="number" class="form-control" id="precio" formControlName="precio" placeholder="0.00" step="0.01" min="0">
+                <div *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched" class="text-danger">
+                  El precio es requerido y debe ser mayor a 0
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="idCategoria" class="form-label">
+                  <i class="fas fa-tag"></i> Categoría
+                </label>
+                <select class="form-control" id="idCategoria" formControlName="idCategoria">
+                  <option value="">Seleccionar categoría</option>
+                  <option value="1">🥉 Bronce</option>
+                  <option value="2">🥈 Plata</option>
+                  <option value="3">🥇 Oro</option>
+                </select>
+                <div *ngIf="form.get('idCategoria')?.invalid && form.get('idCategoria')?.touched" class="text-danger">
+                  La categoría es requerida
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="imageUrl" class="form-label">
+                <i class="fas fa-image"></i> Imagen del Servicio
+              </label>
+              
+              <!-- Tabs para elegir entre URL o Archivo Local -->
+              <div class="image-input-tabs mb-2">
+                <button type="button" 
+                        class="tab-btn" 
+                        [class.active]="imageInputType === 'url'"
+                        (click)="imageInputType = 'url'">
+                  <i class="fas fa-link"></i> URL de Internet
+                </button>
+                <button type="button" 
+                        class="tab-btn" 
+                        [class.active]="imageInputType === 'file'"
+                        (click)="imageInputType = 'file'">
+                  <i class="fas fa-upload"></i> Archivo Local
+                </button>
+              </div>
+
+              <!-- Input para URL -->
+              <div *ngIf="imageInputType === 'url'">
+                <input type="text" class="form-control" id="imageUrl" formControlName="imageUrl" placeholder="https://ejemplo.com/imagen.jpg">
+                <small class="form-text text-muted">
+                  Pega la URL de una imagen desde internet (Unsplash, Imgur, etc.)
+                </small>
+              </div>
+
+              <!-- Input para Archivo Local -->
+              <div *ngIf="imageInputType === 'file'">
+                <input type="file" 
+                       class="form-control" 
+                       id="imageFile" 
+                       accept="image/*"
+                       (change)="onFileSelected($event)">
+                <small class="form-text text-muted">
+                  Selecciona una imagen desde tu computadora (JPG, PNG, GIF)
+                </small>
+                <small class="form-text text-warning d-block mt-1" *ngIf="imageSize">
+                  Tamaño del archivo: {{ imageSize }}
+                </small>
+              </div>
+
+              <div *ngIf="form.get('imageUrl')?.invalid && form.get('imageUrl')?.touched" class="text-danger">
+                La imagen es requerida
+              </div>
+            </div>
+
+            <!-- Vista previa de la imagen -->
+            <div class="mb-3" *ngIf="form.get('imageUrl')?.value">
+              <label class="form-label">Vista Previa:</label>
+              <div class="image-preview">
+                <img [src]="form.get('imageUrl')?.value" 
+                     alt="Vista previa" 
+                     class="img-fluid rounded"
+                     (error)="$any($event.target).src='https://via.placeholder.com/500x300?text=Imagen+no+válida'">
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+              <button type="submit" class="btn btn-success btn-lg flex-grow-1">
+                <i class="fas fa-save"></i> Guardar Servicio
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" (click)="volver()">
+                <i class="fas fa-times"></i> Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

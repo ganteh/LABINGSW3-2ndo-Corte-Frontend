@@ -1,0 +1,56 @@
+<div class="container mt-5">
+  <div class="header-section mb-5">
+    <h1 class="display-4 text-center">
+      <i class="fas fa-cut"></i> Servicios de Barbería
+    </h1>
+    <p class="text-center text-muted">Descubre nuestros servicios profesionales</p>
+    <div class="text-center">
+      <button class="btn btn-primary btn-lg" [routerLink]="['/productos/crear']">
+        <i class="fas fa-plus-circle"></i> Nuevo Servicio
+      </button>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="productos.length > 0">
+    <div class="col-md-4 mb-4" *ngFor="let producto of productos">
+      <div class="card product-card h-100 shadow-sm">
+        <div class="image-wrapper">
+          <img [src]="producto.imageUrl || 'https://via.placeholder.com/500x300?text=Sin+Imagen'" 
+               [alt]="producto.nombre" 
+               class="card-img-top"
+               (error)="$any($event.target).src='https://via.placeholder.com/500x300?text=Sin+Imagen'">
+          <div class="category-badge" [ngClass]="'badge-cat-' + producto.idCategoria">
+            {{ getCategoryName(producto.idCategoria) }}
+          </div>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text text-muted">{{ producto.descripcion }}</p>
+          <div class="price-tag">
+            <span class="currency">$</span>
+            <span class="amount">{{ producto.precio | number:'1.2-2' }}</span>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-top-0">
+          <div class="btn-group w-100" role="group">
+            <button class="btn btn-outline-warning" (click)="editarProducto(producto.id)">
+              <i class="fas fa-edit"></i> Editar
+            </button>
+            <button class="btn btn-outline-danger" (click)="eliminarProducto(producto.id)">
+              <i class="fas fa-trash-alt"></i> Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="productos.length === 0">
+    <i class="fas fa-inbox fa-5x text-muted mb-3"></i>
+    <h3 class="text-muted">No hay servicios registrados</h3>
+    <p class="text-muted">Comienza agregando tu primer servicio</p>
+    <button class="btn btn-primary btn-lg mt-3" [routerLink]="['/productos/crear']">
+      <i class="fas fa-plus-circle"></i> Crear Primer Servicio
+    </button>
+  </div>
+</div>

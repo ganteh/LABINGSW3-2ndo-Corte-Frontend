@@ -1,0 +1,35 @@
+.construccion-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 40px;
+}
+
+.construccion-content {
+  text-align: center;
+  background: #f8f9fa;
+  padding: 60px 80px;
+  border-radius: 10px;
+  border: 3px dashed #6c757d;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.construccion-icon {
+  font-size: 5rem;
+  color: #ffc107;
+  margin-bottom: 20px;
+}
+
+.construccion-title {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.construccion-text {
+  font-size: 1.2rem;
+  color: #666;
+  margin: 10px 0;
+}

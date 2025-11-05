@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="categorias-header">
+    <h2 class="page-title">Bienvenidos a nuestra tienda</h2>
+  </div>
+
+  <div class="categorias-container">
+    <!-- Sidebar de categorías -->
+    <aside class="categorias-sidebar">
+      <h3 class="sidebar-title">Categorías</h3>
+      <ul class="categorias-list">
+        <li class="categoria-item" 
+            [class.active]="categoriaSeleccionada === null"
+            (click)="mostrarTodos()">
+          Todas las categorías
+        </li>
+        <li *ngFor="let categoria of categorias" 
+            class="categoria-item"
+            [class.active]="categoriaSeleccionada === categoria.id"
+            (click)="filtrarPorCategoria(categoria.id)">
+          {{ categoria.nombre }}
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <main class="categorias-main">
+      <div class="productos-grid">
+        <div *ngFor="let producto of productos" class="producto-card">
+          <div class="producto-imagen">
+            <img [src]="producto.imageUrl" 
+                 [alt]="producto.nombre"
+                 (error)="$any($event.target).src='https://via.placeholder.com/200x200?text=Sin+Imagen'">
+          </div>
+          <div class="producto-info">
+            <p class="producto-precio">Precio: ${{ producto.precio }}</p>
+            <p class="producto-nombre">{{ producto.nombre }}</p>
+            <p class="producto-categoria">{{ getCategoryName(producto.idCategoria) }}</p>
+          </div>
+        </div>
+
+        <!-- Mensaje si no hay productos -->
+        <div *ngIf="productos.length === 0" class="no-productos">
+          <i class="fas fa-inbox"></i>
+          <p>No hay productos disponibles</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
